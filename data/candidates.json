@@ -1,6 +1,41 @@
 {
-  "generated_at": "2026-12-06T23:58:03Z",
+  "generated_at": "2026-12-14T07:25:09Z",
   "candidates": [
+    {
+      "repo": "Asofwar/Honor-PC-Helper",
+      "url": "https://github.com/Asofwar/Honor-PC-Helper",
+      "description": "",
+      "homepage": "",
+      "language": "",
+      "topics": [],
+      "pushed_at": "2026-12-13",
+      "releases": [
+        {
+          "version": "installer-1.18.1",
+          "date": "2026-12-13",
+          "pre": true
+        },
+        {
+          "version": "installer-1.18.0",
+          "date": "2026-12-13",
+          "pre": true
+        }
+      ],
+      "readme_excerpt": "",
+      "fork_of": "Wintego/Honor-PC-Helper"
+    },
+    {
+      "repo": "Asofwar/openhood",
+      "url": "https://github.com/Asofwar/openhood",
+      "description": "",
+      "homepage": "",
+      "language": "Rust",
+      "topics": [],
+      "pushed_at": "2026-12-13",
+      "releases": [],
+      "readme_excerpt": "# openhood\n\nДвижок жизненного симулятора с открытым кодом на Rust, совместимый с данными **The Sims 3**. Сам по себе он не содержит ресурсов игры: при запуске он читает файлы из купленной копии, установленной у пользователя. Подход тот же, что у [OpenMW](https://openmw.org) и [OpenRCT2](https://openrct2.io).\n\n> openhood не связан с Electronic Arts и Maxis и не одобрен ими. The Sims является товарным знаком Electronic Arts Inc.\n\n## Цели\n\n- Точно повторить поведение оригинальной игры (восстанавливаем по наблюдению, без кода EA).\n- Работать быстрее оригинала: многопоточность, стриминг мира, разная детализация симуляции для близких и дальних участков.\n- Поддержать ресурсы базовой игры, дополнений и пользовательский контент (.package).\n\n## Статус\n\nРанний этап. Сейчас пишется `s3inspect`, инструмент для чтения .package. План в [docs/roadmap.md](docs/roadmap.md).\n\n## Сборка\n\n```sh\ncargo build --workspace\ncargo run -p oh-tools --bin s3inspect -- --help\n```\n\nПуть к установленной игре задаётся переменной `OPENHOOD_GAME_DIR`.\n\n## Инспектор пакетов\n\n```sh\ncargo run -p oh-tools --bin s3inspect -- list input.package\ncargo run -p oh-tools --bin s3inspect -- list input.package --type 0xA --json\ncargo run -p oh-tools --bin s3inspect -- extract input.package 0000000A:00000000:0000000000000001 -o resource.bin\ncargo run -p oh-tools --bin s3inspect -- extract-all input.package -o extracted --type 0xA\ncargo run --release -p oh-tools --bin s3inspect -- stats \"путь к установленной игре\"\ncargo run --release -p oh-tools --bin s3inspect -- vfs-stats \"путь к установленной игре\"\ncargo run --release -p oh-tools --bin s3inspect -- strings \"путь к установленной игре\" --lang ru --find \"стол\"\ncargo run --release -p oh-tools --bin s3inspect -- texture \"путь к установленной игре\" 00B2D882:00000000:0000000000000001 -o preview.png\n```\n\n`--json` выдаёт по одному JSON-объекту на строку. `stats` читает индексы пакетов, показывает суммарные размеры и 20 самых частых типов. Для несжатых записей в сумму размера в памяти входит фактический размер ресурса. При ошибках чтения команда печатает сводку и возвращает ненулевой код.\n\n`extract-all` использует TGI как имя файла. На Windows разделители в имени заменяются на `_`. Извлечение сохраняет существующие файлы. Держи извлечённые ресурсы вне репозитория.\n\n`vfs-stats` показывает число пакетов по источникам, уникальные ключи, перекрытия и время холодного и повторного построения индекса. Корень профиля с пользовательским контентом задаётся через `OPENHOOD_USER_DIR` или `--user-dir`. Правила загрузки описаны в [заметке об установке](docs/formats/install-layout.md).\n\n`list` и `stats` показывают имена известных типов рядом с идентификаторами. `strings` принимает код языка и выводит найденные строки в терминал.\n\n`texture` экспортирует DDS-ресурс с указанным TGI в PNG для локального просмотра. `--mip` выбирает уровень, по умолчанию используется уровень 0. Держи PNG из установленных пакетов вне репозитория.\n\n## Просмотр участка\n\n```powershell\ncargo run --release -p oh-tools --bin viewer -- --lot demo:courtyard\n```\n\nДемо открывается без установки игры. [Управление, свой участок и снимок](docs/viewer-lot.md).\n\n## Документы\n\n- [Архитектура](docs/architecture.md)\n- [Правила clean-room](docs/clean-room.md): обязательны для всех, кто присылает код\n- [Дорожная карта](docs/roadmap.md)\n- [AGENTS.md](AGENTS.md): правила для ИИ-агентов (Codex и др.)\n- [prompts/](prompts/): готовые задачи для агентов по этапам\n\n## Лицензия\n\nGPL-3.0-or-later, см. [LICENSE](LICENSE).\n",
+      "fork_of": null
+    },
     {
       "repo": "Asofwar/nectarlink",
       "url": "https://github.com/Asofwar/nectarlink",
